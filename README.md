@@ -40,7 +40,14 @@ For lightweight and immediate reproducibility without downloading the full simul
 - **H matrix (`Sphere → mics1234`):** acoustic transfer functions mapping the source sphere to the 4-channel `mics1234` array, used to build the mixtures and compute the `MVDR` and `LCMV` filters.
 - **`OD`, `OG` → `mics1234` transfer functions:** right-ear (`OD`) and left-ear (`OG`) to array `1234` transfer functions for reference alignment and binaural comparison.
 
+### Noise Sources
 
+The background noise mixtures are built from two public sources:
+- **Binaural recordings from Freesound** (diverse real-world ambient scenes).
+- **Reference binaural recordings from [ETSI TS 103 224](https://docbox.etsi.org/Reference/STQ/TS%20103%20224/Binaural)** (industry-standard acoustic test backgrounds such as `Cafeteria_bin.wav`, `Crossroadnoise_bin.wav`, `Pub_bin.wav`, and `Airport_Binaural.wav`).
+
+**Free-Field Scope and Caveat:**  
+Because our BEM acoustic model of the KEMAR + VR Headset is computed in free field, we intentionally restrict all noise sources to **outdoor environments and large open venues**. Enclosed or tightly confined spaces (such as car cabins, buses, or trains) introduce strong early reflections and near-field acoustic coupling that are not captured by a free-field transfer-function model. This constraint is an explicit caveat of the current approach: while it guarantees physical consistency during dataset synthesis, generalization to small, reverberant, or semi-enclosed interiors will require dedicated room/cabin acoustic modeling or real-world multi-channel measurements.
 
 
 
