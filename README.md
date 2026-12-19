@@ -6,6 +6,19 @@ This evaluation is the continuation of the project [KEMAR-VR_Headset_Acoustic_Be
 
 This repository is the logical next step: we generate a dataset of 1-second `{clean, mvdr_out}` segments and replace the pseudo-GSC post-filter with a `REF_CRN_UNet` denoiser operating on `{clean, mvdr_out}` pairs. An extension to `{clean, mvdr_out, lcmv_out}` triplets, introducing a noise reference directly into the network, is planned.
 
+## Ref_CRN_UNet
+
+`REF_CRN_UNet` is an **external reference denoiser—not developed by us or in this repository**. We include it strictly as a learned post-processing baseline to benchmark against our beamforming and classical post-filtering chain (`MVDR`, pseudo-GSC `Wiener` / `Ephraim-Malah`, and `TSNR-HRNR`) on aligned `{clean, mvdr_out}` pairs (and, in planned extensions, `{clean, mvdr_out, lcmv_out}` triplets).
+
+Conceptually, the model sits in the **Convolutional Recurrent Network (CRN) + U-Net** family for time-frequency speech enhancement:
+- **Encoder–decoder with skip connections:** extracts local spectral-temporal features while preserving fine harmonic and transient detail across layers.
+- **Recurrent bottleneck:** models longer-range temporal context across frames so non-stationary residual noise is tracked more consistently than with frame-local masking alone.
+- **Role in this benchmark:** acts as a fixed external reference point (exact checkpoint provenance, training data, and internal mask/mapping convention should be pinned in the evaluation config rather than inferred from our `SimpleUNet` experiments).
+
+### References (Underlying CRN Family)
+No standalone public publication matching the exact `REF_CRN_UNet` identifier was verified in public search results; treat `REF_CRN_UNet` as an internal/harness reference label and cite the foundational CRN literature for the architectural lineage:
+- K. Tan and D. L. Wang, *"A Convolutional Recurrent Neural Network for Real-Time Speech Enhancement,"* *Proc. Interspeech*, pp. 3229–3233, 2018.
+- K. Tan and D. L. Wang, *"Learning Complex Spectral Mapping with Gated Convolutional Recurrent Networks for Monaural Speech Enhancement,"* *IEEE/ACM Transactions on Audio, Speech, and Language Processing*, vol. 28, pp. 380–390, 2020.
 
 ## Scope
 - Inputs: spatially filtered `mvdr_out` paired with time-aligned `clean` reference (`lag` verified per array; `NoiseChannel` locked to `SpeechChannel` when GSC post-filters are compared).
@@ -16,3 +29,9 @@ This repository is the logical next step: we generate a dataset of 1-second `{cl
 - **Array:** 4-channel microphone array `1234` mounted on KEMAR + VR Headset.
 - **Signal chain:** `array 1234` mixtures → `MVDR` (`mvdr_out`) → optional pseudo-GSC post-filters (`Wiener`, `Ephraim-Malah`) → `REF_CRN_UNet` evaluated on aligned `{clean, mvdr_out}` pairs.
 - **Pre-conditioning:** 150 Hz high-pass filter, verified sample-rate/length alignment, and fixed ASR/normalization protocol (`jiwer`).
+
+
+
+
+
+
