@@ -30,6 +30,25 @@ No standalone public publication matching the exact `REF_CRN_UNet` identifier wa
 - **Signal chain:** `array 1234` mixtures → `MVDR` (`mvdr_out`) → optional pseudo-GSC post-filters (`Wiener`, `Ephraim-Malah`) → `REF_CRN_UNet` evaluated on aligned `{clean, mvdr_out}` pairs.
 - **Pre-conditioning:** 150 Hz high-pass filter, verified sample-rate/length alignment, and fixed ASR/normalization protocol (`jiwer`).
 
+## Data generation
+
+### BEM model and results
+
+The acoustic transfer functions used to synthesize the `{clean, mvdr_out, lcmv_out}` dataset come from our BEM model of the KEMAR + VR Headset equipped with the `1234` linear endfire microphone array. The full BEM model and simulation results (covering `mics1234` as well as the `OD`/`OG` right/left ear references) are stored on Google Drive and will be made publicly accessible.
+
+For lightweight and immediate reproducibility without downloading the full simulation archive, the required transfer-function assets can be loaded directly from GitHub:
+- **H matrix (`Sphere → mics1234`):** acoustic transfer functions mapping the source sphere to the 4-channel `mics1234` array, used to build the mixtures and compute the `MVDR` and `LCMV` filters.
+- **`OD`, `OG` → `mics1234` transfer functions:** right-ear (`OD`) and left-ear (`OG`) to array `1234` transfer functions for reference alignment and binaural comparison.
+
+
+
+
+
+
+
+
+
+
 
 
 ## License
