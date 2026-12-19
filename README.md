@@ -60,6 +60,18 @@ The background noise mixtures are built from two public sources:
 **Free-Field Scope and Caveat:**  
 Because our BEM acoustic model of the KEMAR + VR Headset is computed in free field, we intentionally restrict all noise sources to **outdoor environments and large open venues**. Enclosed or tightly confined spaces (such as car cabins, buses, or trains) introduce strong early reflections and near-field acoustic coupling that are not captured by a free-field transfer-function model. This constraint is an explicit caveat of the current approach: while it guarantees physical consistency during dataset synthesis, generalization to small, reverberant, or semi-enclosed interiors will require dedicated room/cabin acoustic modeling or real-world multi-channel measurements.
 
+### Important Note on Binaural Projection and Reverberation
+
+Many of the binaural recordings were not captured with microphones inside real ears (some use Tascam X-position or similar setups). Projecting them onto a **KEMAR + VR Headset** therefore introduces a modeling error between a bare head and a head wearing a VR headset. At low frequencies, where acoustic wavelengths are large relative to the headset geometry, the VR headset has a limited impact on the transfer functions (`OD/OG -> mics 1234`), whereas the same pipeline is likely even better suited to an **AR-glasses + HATS** configuration, which we are also exploring.
+
+Regarding the **ETSI TS 103 224** background recordings, the light reverberation naturally present in some of these large-venue captures is treated as an integral part of the acoustic background projected through the BEM model. The method for projecting binaural recordings onto the 4 microphones is included in this notebook. We are also working on a data augmentation method that will be published later.
+
+### Target Speech Modeling (Free-Field & Critical Distance)
+
+The target speech is placed at a close distance of **1 meter** from the listener. In outdoor environments and large open venues, the **critical distance** ($d_c \approx 0.057 \sqrt{V / RT_{60}}$) is typically well beyond 1 m, meaning the direct sound field strongly dominates over the diffuse reverberant field. Modeling the target speech in pure free field (without adding artificial room impulse responses) is therefore physically consistent under these conditions.
+
+For this exact reason, recordings captured inside enclosed spaces—such as **vehicle cabins** or **small conference rooms**—were intentionally excluded. In such confined environments, early reflections from nearby walls and ceilings would strongly color both the target speech and the background noise, violating the free-field assumptions of our current BEM model.
+
 
 ### Mixtures and `mvdr_out`, `lcmv_out`
 
