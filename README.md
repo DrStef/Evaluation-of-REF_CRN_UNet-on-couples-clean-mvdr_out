@@ -32,6 +32,20 @@ No standalone public publication matching the exact `REF_CRN_UNet` identifier wa
 
 
 
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+## Author Contribution and AI Use Statement
+
+All original ideas, physical modeling, mathematical formulations, architectures, and loss functions in this work were conceived solely by the author. Generative AI tools were used only for text editing and standard boilerplate code. All technical content, experiments, and conclusions were independently verified and remain the sole responsibility of the author.
+
+
+
+
+
+
+
 
 
 
