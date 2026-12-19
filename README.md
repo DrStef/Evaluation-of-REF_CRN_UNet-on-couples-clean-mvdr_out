@@ -61,6 +61,14 @@ The background noise mixtures are built from two public sources:
 Because our BEM acoustic model of the KEMAR + VR Headset is computed in free field, we intentionally restrict all noise sources to **outdoor environments and large open venues**. Enclosed or tightly confined spaces (such as car cabins, buses, or trains) introduce strong early reflections and near-field acoustic coupling that are not captured by a free-field transfer-function model. This constraint is an explicit caveat of the current approach: while it guarantees physical consistency during dataset synthesis, generalization to small, reverberant, or semi-enclosed interiors will require dedicated room/cabin acoustic modeling or real-world multi-channel measurements.
 
 
+### Mixtures and `mvdr_out`, `lcmv_out`
+
+To construct the dataset, clean speech recordings from **LibriSpeech** (`dev-clean` and `test-clean`) are mixed with the free-field binaural background noises from **Freesound** and **ETSI TS 103 224** using the BEM transfer functions of the KEMAR + VR Headset (`array 1234`). Each mixture is processed through the **MVDR** and **LCMV** (source-nulling) beamformers to produce time-aligned `{clean, mvdr_out, lcmv_out}` streams.
+
+For this reference implementation and benchmark, we extract **5,000 one-second segments** (e.g., **4,000 for training** and **1,000 for validation**). To prevent data leakage, the train/validation split is strictly enforced at the **source-file and speaker level** *before* segmentation—no speaker and no background noise recording appears in both splits. The generation script is fully parameterized, allowing easy scaling to larger datasets (e.g., 30,000–50,000+ segments, or adding `train-clean-100`) when training on dedicated GPU infrastructure.
+
+
+
 
 
 
