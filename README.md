@@ -402,7 +402,16 @@ In our implementation, the Pareto front is traced by sweeping the diagonal-loadi
 
 All of the above have been implemented and validated on a 29-microphone KEMAR + VR Headset BEM model (100 Hz – 8000 Hz) with multiple microphone array configurations: 3 to 4 microphones, linear end-fire, planar arrays.  
 
+### 7. Summary for the KEMAR + VR Headset Study
 
+| Beamformer | Constraints | Typical Use | Robustness Control |
+| :--- | :--- | :--- | :--- |
+| MVDR | `d0^H w = 1` | Maximum directivity | Diagonal loading `α` |
+| MVDR + WNG constraint | `d0^H w = 1`, `WNG ≥ WNG_min` | Robust look-direction beam | Swept / sliding `α` |
+| LCMV (look + rear null) | `d0^H w = 1`, `d180^H w = 0` | Look beam with rear null | Fixed or swept `α` |
+| LCMV (noise channel) | `d0^H w = 0`, `d180^H w = 1` | Noise reference / rear lobe | Fixed `α` (recommended) |
+
+All of the above have been implemented and validated on a 29-microphone KEMAR + VR Headset BEM model (100 Hz – 8000 Hz) with multiple microphone array configurations: 3 to 4 microphones, linear end-fire, planar arrays.
 
 
 
