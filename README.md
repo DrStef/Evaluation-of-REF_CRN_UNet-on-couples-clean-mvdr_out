@@ -70,7 +70,7 @@ Regarding the **ETSI TS 103 224** background recordings, the light reverberation
 
 The target speech is placed at a close distance of **1 meter** from the listener. In outdoor environments and large open venues, the **critical distance** ($d_c \approx 0.057 \sqrt{V / RT_{60}}$) is typically well beyond 1 m, meaning the direct sound field strongly dominates over the diffuse reverberant field. Modeling the target speech in pure free field (without adding artificial room impulse responses) is therefore physically consistent under these conditions.
 
-For this exact reason, recordings captured inside enclosed spaces—such as **vehicle cabins** or **small conference rooms**—were intentionally excluded. In such confined environments, early reflections from nearby walls and ceilings would strongly color both the target speech and the background noise, violating the free-field assumptions of our current BEM model.
+For this exact reason, recordings captured inside enclosed spaces, such as **vehicle cabins** or **small conference rooms**—were intentionally excluded. In such confined environments, early reflections from nearby walls and ceilings would strongly color both the target speech and the background noise, violating the free-field assumptions of our current BEM model.
 
 
 ### Mixtures and `mvdr_out`, `lcmv_out`
