@@ -52,6 +52,10 @@ For lightweight and immediate reproducibility without downloading the full simul
 - **H matrix (Sphere → mics1234)**: acoustic transfer functions mapping the source sphere to the 4-channel mics1234 array, used to build the mixtures and compute the MVDR and LCMV filters.
 - **OD, OG → mics1234 transfer functions**: right-ear (OD) and left-ear (OG) to array 1234 transfer functions for reference alignment and binaural comparison.
 
+### Theory
+
+A detailed description of the MVDR / LCMV filters, the WNG constraint, the Gram-Schmidt orthogonalization, and the pseudo-GSC is available in the [Appendix](Appendix_Beamforming.md).
+
 #### Beamforming Filters
 
 Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
