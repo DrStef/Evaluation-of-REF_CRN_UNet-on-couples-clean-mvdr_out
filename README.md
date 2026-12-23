@@ -70,6 +70,33 @@ Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
 
 <table>
   <tr>
+    <td align="center"><b>MVDR beampatterns</b></td>
+    <td align="center"><b>LCMV beampatterns</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="/pictures/KemarVR_mvdr1000Hz_3D_mics1234.png" width="280" /></td>
+    <td align="center"><img src="/pictures/KemarVR_lcmv_orth_1000Hz_3D_mics1234.png" width="280" /></td>
+  </tr>
+  <tr>
+    <td align="center">1000 Hz</td>
+    <td align="center">1000 Hz</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="/pictures/KemarVR_mvdr4000Hz_3D_mics1234.png" width="280" /></td>
+    <td align="center"><img src="/pictures/KemarVR_lcmv_orth_4000Hz_3D_mics1234.png" width="280" /></td>
+  </tr>
+  <tr>
+    <td align="center">4000 Hz</td>
+    <td align="center">4000 Hz</td>
+  </tr>
+  <tr>
+    <td align="center"><small>MVDR beamformer steered toward the speech source at 1 m</small></td>
+    <td align="center"><small>LCMV beamformer with spatial null in the speech direction<br>(Gram-Schmidt orthogonalized)</small></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td align="center"><img src="/pictures/mvdr_beampattern.png" width="280" /></td>
     <td align="center"><img src="/pictures/lcmv_beampattern.png" width="280" /></td>
     <td align="center"><img src="/pictures/polar_1kHz_4kHz.png" width="280" /></td>
