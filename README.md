@@ -43,6 +43,71 @@ No standalone public publication matching the exact `REF_CRN_UNet` identifier wa
 
 ## Data generation
 
+### BEM Model and Results
+
+The acoustic transfer functions used to synthesize the `{clean, mvdr_out, lcmv_out}` dataset come from our BEM model of the **KEMAR + VR Headset** equipped with the **1234 linear end-fire microphone array**. The full BEM model and simulation results (covering mics1234 as well as the OD/OG right/left ear references) are stored on Google Drive and will be made publicly accessible.
+
+For lightweight and immediate reproducibility without downloading the full simulation archive, the required transfer-function assets can be loaded directly from GitHub:
+
+- **H matrix (Sphere → mics1234)**: acoustic transfer functions mapping the source sphere to the 4-channel mics1234 array, used to build the mixtures and compute the MVDR and LCMV filters.
+- **OD, OG → mics1234 transfer functions**: right-ear (OD) and left-ear (OG) to array 1234 transfer functions for reference alignment and binaural comparison.
+
+#### Beamforming Filters
+
+Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
+
+- **`mvdr_257`**: MVDR beamformer steered toward the speech source located at 1 m in front of the head.
+- **`lcmv_orth_257`**: LCMV beamformer with a spatial null in the speech direction. Preliminary tests indicate that applying a **Gram-Schmidt orthogonalization** to the LCMV constraint improves the quality of the noise reference (reduced speech leakage) and is therefore used in the released filters.
+
+#### Training Data (1-second frames)
+
+For UNet training we release:
+
+- **Couples**: `{clean_mic1, mvdr_out}` (1-second frames) — used for the reference CRN / UNet.
+- **Triplets** (optional): `{clean_mic1, mvdr_out, lcmv_out}` — for experiments with a 3-channel UNet that additionally exploits the LCMV noise channel.
+
+#### Evaluation Data (30-second clips)
+
+We also save **120 × 30-second audio clips** containing:
+
+- `clean_mic1`
+- `mixture_mic1`
+- `mvdr_out`
+- `lcmv_out`
+
+These long segments are intended for objective evaluation (PESQ, SI-SDR, STOI, WER) and for direct comparison against a deterministic **pseudo-GSC** that uses the LCMV noise channel as a noise reference.
+
+#### Noise Sources
+
+The background noise mixtures are built from two public sources:
+
+- Binaural recordings from **Freesound** (diverse real-world ambient scenes).
+- Reference binaural recordings from **ETSI TS 103 224** (industry-standard acoustic test backgrounds such as `Cafeteria_bin.wav`, `Crossroadnoise_bin.wav`, `Pub_bin.wav`, and `Airport_Binaural.wav`).
+
+#### Free-Field Scope and Caveat
+
+Because our BEM acoustic model of the KEMAR + VR Headset is computed in free field, we intentionally restrict all noise sources to outdoor environments and large open venues. Enclosed or tightly confined spaces (such as car cabins, buses, or trains) introduce strong early reflections and near-field acoustic coupling that are not captured by a free-field transfer-function model. This constraint is an explicit caveat of the current approach: while it guarantees physical consistency during dataset synthesis, generalization to small, reverberant, or semi-enclosed interiors will require dedicated room/cabin acoustic modeling or real-world multi-channel measurements.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### BEM model and results
 
 The acoustic transfer functions used to synthesize the `{clean, mvdr_out, lcmv_out}` dataset come from our BEM model of the KEMAR + VR Headset equipped with the `1234` linear endfire microphone array. The full BEM model and simulation results (covering `mics1234` as well as the `OD`/`OG` right/left ear references) are stored on Google Drive and will be made publicly accessible.
