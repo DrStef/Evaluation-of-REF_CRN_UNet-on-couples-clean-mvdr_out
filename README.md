@@ -361,7 +361,7 @@ $$
 
 where the integral is taken over the unit sphere $S^2$ with $d\Omega = \sin\theta\,d\theta\,d\phi$.
 
-**Discrete approximation** on the $N = 2522$-point COMSOL sphere:
+**Discrete approximation** on the $N = 1850$-point mesh2HRTF default sphere:
 
 $$
 \text{DI}(f) \approx 10\log_{10}\!\left(
