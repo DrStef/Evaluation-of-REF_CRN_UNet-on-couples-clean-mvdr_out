@@ -287,15 +287,15 @@ $$
 
 Typical Configurations on the KEMAR + VR Headset Array With $C = [d_0,\; d_{180}]$:
 
-* **Look beamformer (rear null):** $g = [1, 0]^T$ ($d_0^H w = 1$, $d_{180}^H w = 0$)
-* **Noise-reference beamformer:** $g = [0, 1]^T$ ($d_0^H w = 0$, $d_{180}^H w = 1$)
+**Noise-reference beamformer:** $g = [0, 1]^T$ ($d_0^H w = 0$, $d_{180}^H w = 1$)
+
 ---
 
 ### 4. Pseudo-GSC Architecture: Fixed Spatial Front-End, Offline $\mathbf{\Gamma}_{vv}$, and Gram–Schmidt Orthogonalization
 
 #### Overview
 
-Our **pseudo-GSC** is a lightweight, deterministic speech-enhancement front-end designed for fixed-geometry arrays where real-time covariance inversion and dynamic interference nulling are intentionally avoided. Rather than implementing a canonical Generalized Sidelobe Canceler (GSC) with a full rank-$(M-1)$ blocking matrix $\mathbf{B}(f)$ and an online adaptive canceller, we pair a **fixed MVDR target branch** ($\mathbf{w}_{\text{MVDR}}$) with a **fixed LCMV noise-reference branch** ($\mathbf{w}_{\text{LCMV}}$), and push all time-varying adaptation downstream into scalar time-frequency gain estimation (Wiener or Ephraim–Malah) or neural post-filtering (`RefCRNUNet`).
+Our **pseudo-GSC** is a lightweight, deterministic speech-enhancement front-end designed for fixed-geometry arrays where real-time covariance inversion and dynamic interference nulling are intentionally avoided. Rather than implementing a canonical Generalized Sidelobe Canceler (GSC) with a full rank-(M-1) blocking matrix $B(f)$ and an online adaptive canceller, we pair a **fixed MVDR target branch** ($w_{\text{MVDR}}$) with a **fixed LCMV noise-reference branch** ($w_{\text{LCMV}}$), and push all time-varying adaptation downstream into scalar time-frequency gain estimation (Wiener or Ephraim–Malah) or neural post-filtering (`RefCRNUNet`).
 
 In our evaluation pipeline, the time clock remains anchored to `mvdr_out` (with `ALIGN_SHIFT = 42` on `clean` and `mixture`, `-2` samples compensation when a `pseudo_GSC` output is included, and `lcmv_out` kept out of standalone comparisons unless explicitly documented).
 
