@@ -87,7 +87,7 @@ Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
     <td align="center"><i><b>4000 Hz</b></i></td>
   </tr>
   <tr>
-    <td align="center"><small>MVDR beamformer steered toward the speech source at 1 m</small></td>
+    <td align="center"><small>MVDR beamformer steered toward the speech source at 1 m <br> Source at (1,0,0) m </small></td>
     <td align="center"><small>LCMV beamformer with spatial null in the speech direction<br>(Gram-Schmidt orthogonalized)</small></td>
   </tr>
 </table>
