@@ -177,15 +177,6 @@ To construct the dataset, clean speech recordings from **LibriSpeech** (`dev-cle
 For this reference implementation and benchmark, we extract **5,000 one-second segments** (e.g., **4,000 for training** and **1,000 for validation**). To prevent data leakage, the train/validation split is strictly enforced at the **source-file and speaker level** *before* segmentation—no speaker and no background noise recording appears in both splits. The generation script is fully parameterized, allowing easy scaling to larger datasets (e.g., 30,000–50,000+ segments, or adding `train-clean-100`) when training on dedicated GPU infrastructure.
 
 
-
-
-
-
-
-
-
-
-
 ## License
 
 This project is licensed under the MIT License. See the `LICENSE` file for details.
@@ -248,7 +239,7 @@ $$
 
 When $\mathbf{d}_0^H(f)\mathbf{w}(f) = 1$, this directly bounds the $\ell_2$-norm of the weight vector: $\|\mathbf{w}(f)\|_2^2 \le \text{WNG}_{\min}^{-1}$.
 
-$$\|w(f)\|_2^2 \le \text{WNG}_{\min}^{-1}$$.  
+$${|w(f)|}_{2}^{2} \le \text{WNG}_{\min}^{-1}$$.  
 
 ### Practical Realization – Diagonal Loading
 
