@@ -341,9 +341,6 @@ $$
 {\|\tilde{\mathbf{w}}_{\text{MVDR}}(f)\|_2^2 + \varepsilon}\,\tilde{\mathbf{w}}_{\text{MVDR}}(f)
 $$
 
-This preserves $\mathbf{d}_0^H\mathbf{w}_{\text{LCMV}}^{\text{new}} = 0$ and enforces $\mathbf{w}_{\text{MVDR}}^H\mathbf{w}_{\text{LCMV}}^{\text{new}} = 0$ (up to a small guard $\varepsilon$ where $\|\tilde{\mathbf{w}}_{\text{MVDR}}\|_2^2$ vanishes, typically in high-frequency bins or under heavy diagonal loading), while allowing minor gain variations on secondary directions (such as $180^\circ$) or optional re-normalization afterward. In near-free-field conditions where target leakage into the LCMV branch is already small, this refinement is primarily an A/B check on residual noise correlation and triplet regeneration cost rather than a guaranteed leap.
-
-
 This preserves $d_0^H w_{\rm LCMV}^{\rm new}=0$ and enforces $w_{\rm MVDR}^H w_{\rm LCMV}^{\rm new}=0$ (up to a small guard $\varepsilon$ where $\|\tilde{w}_{\rm MVDR}\|_2^2$ vanishes, typically in high-frequency bins or under heavy diagonal loading), while allowing minor gain variations on secondary directions (such as $180^\circ$) or optional re-normalization afterward.
 
 In near-free-field conditions where target leakage into the LCMV branch is already small, this refinement is primarily an A/B check on residual noise correlation and triplet regeneration cost rather than a guaranteed leap.
