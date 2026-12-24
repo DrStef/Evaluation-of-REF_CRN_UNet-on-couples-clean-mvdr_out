@@ -299,7 +299,7 @@ Estimating or freezing the spatial noise covariance $\mathbf{\Gamma}_{vv}(f)$ of
 
 Because our front-end weights are fixed, we can optionally reinforce orthogonality between the MVDR and LCMV branches offline, **provided we respect the target null constraint** $d_0^H w_{\rm LCMV}=0$ while $d_0^H w_{\rm MVDR}=1$.
 
-Naive Gram–Schmidt subtraction of $\mathbf{w}_{\text{MVDR}}$ from $\mathbf{w}_{\text{LCMV}}$ would leak target energy onto $\mathbf{d}_0$ and break the null. Instead, we first project $\mathbf{w}_{\text{MVDR}}$ into the orthogonal complement of $\mathbf{d}_0$:
+Naive Gram–Schmidt subtraction of $w_{\text{MVDR}}$ from $w_{\text{LCMV}}$ would leak target energy onto $d_0$ and break the null. Instead, we first project $w_{\text{MVDR}}$ into the orthogonal complement of $d_0$:
 
 $$
 \mathbf{P}_{\perp}(f) = \mathbf{I} - \frac{\mathbf{d}_0(f)\,\mathbf{d}_0^H(f)}{\|\mathbf{d}_0(f)\|_2^2},
@@ -307,7 +307,7 @@ $$
 \tilde{\mathbf{w}}_{\text{MVDR}}(f) = \mathbf{P}_{\perp}(f)\,\mathbf{w}_{\text{MVDR}}(f)
 $$
 
-and then orthogonalize $\mathbf{w}_{\text{LCMV}}$ against $\tilde{\mathbf{w}}_{\text{MVDR}}$:
+and then orthogonalize $w_{\text{LCMV}}$ against $\tilde{w}_{\text{MVDR}}$:
 
 $$
 \mathbf{w}_{\text{LCMV}}^{\text{new}}(f) =
