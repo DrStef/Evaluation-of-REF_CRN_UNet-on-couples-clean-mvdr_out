@@ -177,6 +177,8 @@ All original ideas, physical modeling, mathematical formulations, architectures,
 
 Throughout this chapter, all quantities are evaluated per frequency bin $f$ (the argument $(f)$ is dropped when unambiguous):
 
+<div align="center">
+
 | Symbol | Definition |
 | :--- | :--- |
 | $M$ | Number of microphones ($M = 29$ for the KEMAR + VR Headset BEM model) |
@@ -189,6 +191,8 @@ Throughout this chapter, all quantities are evaluated per frequency bin $f$ (the
 | $\mathbf{C}(f) \in \mathbb{C}^{M \times K}$ | Constraint matrix whose columns are the $K$ constrained steering vectors |
 | $\mathbf{g} \in \mathbb{C}^{K}$ | Desired linear constraint response vector |
 | $\mathbf{B}(f) \in \mathbb{C}^{M \times (M-1)}$ | Canonical GSC blocking matrix satisfying $\mathbf{B}^H(f)\mathbf{d}_0(f) = \mathbf{0}$ |
+
+</div>
 
 All linear constraints use the uniform convention $\mathbf{d}^H \mathbf{w} = g$ (equivalently $\mathbf{C}^H \mathbf{w} = \mathbf{g}$).
 
