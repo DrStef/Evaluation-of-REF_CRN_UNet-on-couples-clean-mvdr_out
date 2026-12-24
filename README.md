@@ -87,12 +87,18 @@ Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
     <td align="center"><i><b>4000 Hz</b></i></td>
   </tr>
   <tr>
-    <td align="center"><small>MVDR beamformer steered toward the speech source at 1 m <br> Source at (1,0,0) m </small></td>
-    <td align="center"><small>LCMV beamformer with spatial null in the speech direction<br>(Gram-Schmidt orthogonalized)</small></td>
+    <td align="center"><small><i>MVDR beamformer steered toward the speech source at 1 m <br> Source at (1,0,0) m </i></small></td>
+    <td align="center"><small><i>LCMV beamformer with spatial null in the speech direction<br>(Gram-Schmidt orthogonalized)</i></small></td>
   </tr>
 </table>
 
 </div>
+
+The 3D beampattern of the LCMV beamformer exhibits a cardioid-like shape up to approximately 1000 Hz. At higher frequencies, the captured noise field becomes predominantly concentrated on the right side of the head, where the microphone array is located. This asymmetry arises because the head itself provides natural attenuation of the acoustic noise field arriving from the left, through the combined effects of head shadowing and wave diffraction.
+
+
+
+
 
 #### Training Data (1-second frames)
 
