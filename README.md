@@ -239,7 +239,7 @@ $$
 
 When $\mathbf{d}_0^H(f)\mathbf{w}(f) = 1$, this directly bounds the $\ell_2$-norm of the weight vector: $\|\mathbf{w}(f)\|_2^2 \le \text{WNG}_{\min}^{-1}$.
 
-$${|w(f)|}_{2}^{2} \le \text{WNG}_{\min}^{-1}$$.  
+When $\mathbf{d}_0^H(f)\mathbf{w}(f) = 1$, this directly bounds the $\ell_2$-norm of the weight vector: $\lVert\mathbf{w}(f)\rVert_2^2 \le \mathrm{WNG}_{\min}^{-1}$.
 
 ### Practical Realization – Diagonal Loading
 
