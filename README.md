@@ -275,6 +275,9 @@ $$
 
 where $\mathbf{C}(f) = [\mathbf{d}_0(f),\; \mathbf{d}_{180}(f),\; \dots]$ collects the steering vectors of the constrained directions and $\mathbf{g}$ is the desired response vector.
 
+where $C(f) = [d_0(f),\; d_{180}(f),\; \dots]$ collects the steering vectors of the constrained directions and $g$ is the desired response vector.
+
+
 The closed-form LCMV solution is:
 
 $$
