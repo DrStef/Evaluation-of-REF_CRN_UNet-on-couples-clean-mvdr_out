@@ -206,7 +206,7 @@ Throughout this chapter, all quantities are evaluated per frequency bin $f$ (the
 | $M$ | Number of microphones ($M = 29$ for the KEMAR + VR Headset BEM model) |
 | $\mathbf{w}(f) \in \mathbb{C}^{M}$ | Complex spatial filter (beamformer) weight vector |
 | $\mathbf{d}(\Omega, f) \in \mathbb{C}^{M}$ | Steering vector for direction $\Omega = (\theta, \phi)$ on the unit sphere $S^2$ |
-| $\mathbf{d}_0(f),\, \mathbf{d}_{180}(f) \in \mathbb{C}^{M}$ | Steering vectors for the target look direction ($0^\circ$) and rear direction ($180^\circ$) |
+| $d_0(f),\, d_{180}(f) \in \mathbb{C}^{M}$| Steering vectors for the target look direction ($0^\circ$) and rear direction ($180^\circ$) |
 | $\mathbf{\Gamma}_{vv}(f) \in \mathbb{C}^{M \times M}$ | Spatial noise covariance matrix (offline / frozen in our front-end) |
 | $\mathbf{R}_{xx}(f) \in \mathbb{C}^{M \times M}$ | Instantaneous noisy signal covariance matrix (mentioned only in contrast to $\mathbf{\Gamma}_{vv}$) |
 | $\alpha \ge 0$ | Diagonal loading (Tikhonov regularization) parameter |
