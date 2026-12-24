@@ -292,7 +292,6 @@ Typical Configurations on the KEMAR + VR Headset Array With $C = [d_0,\; d_{180}
 
 * **Look beamformer (rear null):** $g = [1, 0]^T$ ($d_0^H w = 1$, $d_{180}^H w = 0$)
 * **Noise-reference beamformer:** $g = [0, 1]^T$ ($d_0^H w = 0$, $d_{180}^H w = 1$)
-* 
 ---
 
 ### 4. Pseudo-GSC Architecture: Fixed Spatial Front-End, Offline $\mathbf{\Gamma}_{vv}$, and Gram–Schmidt Orthogonalization
