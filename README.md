@@ -291,11 +291,11 @@ $$
 \Bigl(\mathbf{C}^H(f)\bigl(\mathbf{\Gamma}_{vv}(f) + \alpha\mathbf{I}\bigr)^{-1}\mathbf{C}(f)\Bigr)^{-1}\mathbf{g}
 $$
 
-Typical configurations on the KEMAR + VR Headset array with $\mathbf{C} = [\mathbf{d}_0,\; \mathbf{d}_{180}]$:
+Typical Configurations on the KEMAR + VR Headset Array With $C = [d_0,\; d_{180}]$:
 
-* **Look beamformer (rear null):** $\mathbf{g} = [1, 0]^T$ ($\mathbf{d}_0^H\mathbf{w} = 1$, $\mathbf{d}_{180}^H\mathbf{w} = 0$)
-* **Noise-reference beamformer:** $\mathbf{g} = [0, 1]^T$ ($\mathbf{d}_0^H\mathbf{w} = 0$, $\mathbf{d}_{180}^H\mathbf{w} = 1$)
-
+* **Look beamformer (rear null):** $g = [1, 0]^T$ ($d_0^H w = 1$, $d_{180}^H w = 0$)
+* **Noise-reference beamformer:** $g = [0, 1]^T$ ($d_0^H w = 0$, $d_{180}^H w = 1$)
+* 
 ---
 
 ### 4. Pseudo-GSC Architecture: Fixed Spatial Front-End, Offline $\mathbf{\Gamma}_{vv}$, and Gram–Schmidt Orthogonalization
