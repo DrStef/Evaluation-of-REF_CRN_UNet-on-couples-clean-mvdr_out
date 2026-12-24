@@ -122,24 +122,6 @@ Because our BEM acoustic model of the KEMAR + VR Headset is computed in free fie
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### BEM model and results
 
 The acoustic transfer functions used to synthesize the `{clean, mvdr_out, lcmv_out}` dataset come from our BEM model of the KEMAR + VR Headset equipped with the `1234` linear endfire microphone array. The full BEM model and simulation results (covering `mics1234` as well as the `OD`/`OG` right/left ear references) are stored on Google Drive and will be made publicly accessible.
@@ -302,7 +284,7 @@ In our evaluation pipeline, the time clock remains anchored to `mvdr_out` (with 
 #### What We Actually Build vs. a Canonical Blocking Matrix
 
 * **Canonical GSC blocking matrix ($\mathbf{B}$):** In a textbook GSC, $\mathbf{B}(f) \in \mathbb{C}^{M \times (M-1)}$ is a multi-output operator satisfying $\mathbf{B}^H(f)\mathbf{d}_0(f) = \mathbf{0}$, preserving all $M-1$ remaining spatial degrees of freedom for an adaptive noise canceller.
-* **Our fixed LCMV branch:** Instead of a multi-channel blocking bank, we use a **frozen single-channel LCMV spatial filter** ($\mathbf{g} = [0, 1]^T$) to produce an approximate noise reference. It does **not** recompute $\mathbf{R}_{xx}(f)$ or $\mathbf{\Gamma}_{vv}(f)$ frame by frame.
+* **Our fixed LCMV branch:** Instead of a multi-channel blocking bank, we use a **frozen single-channel LCMV spatial filter** ($\mathbf{g} = [0, 1]^T$) to produce an approximate noise reference. It does **not** recompute $R_{xx}(f)$ or $\Gamma_{vv}(f)$ frame by frame.
 * **Practical consequence:** Because there is no online spatial adaptation on the blocking side, the front-end does not perform coherent *null-steering* to track a moving directional interferer. Adaptation lives in the post-filter—tracking a priori ($\xi$) and a posteriori ($\gamma$) SNR across sliding STFT frames—or in `RefCRNUNet`.
 
 #### Frozen $\mathbf{\Gamma}_{vv}$ and Attenuation Across $30^\circ\text{–}330^\circ$
