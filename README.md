@@ -63,6 +63,8 @@ Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
 - **`mvdr_257`**: MVDR beamformer steered toward the speech source located at 1 m in front of the head.
 - **`lcmv_orth_257`**: LCMV beamformer with a spatial null in the speech direction. Preliminary tests indicate that applying a **Gram-Schmidt orthogonalization** to the LCMV constraint improves the quality of the noise reference (reduced speech leakage) and is therefore used in the released filters.
 
+<div align="center">
+
 <table>
   <tr>
     <td align="center"><b>MVDR beampatterns</b></td>
@@ -90,6 +92,7 @@ Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
   </tr>
 </table>
 
+</div>
 
 #### Training Data (1-second frames)
 
