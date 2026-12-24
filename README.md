@@ -322,7 +322,7 @@ Estimating or freezing the spatial noise covariance $\mathbf{\Gamma}_{vv}(f)$ of
 
 #### Gram–Schmidt Orthogonalization in the Null Space of $\mathbf{d}_0$
 
-Because our front-end weights are fixed, we can optionally reinforce orthogonality between the MVDR and LCMV branches offline, **provided we respect the target null constraint** $\mathbf{d}_0^H\mathbf{w}_{\text{LCMV}} = 0$ while $\mathbf{d}_0^H\mathbf{w}_{\text{MVDR}} = 1$.
+Because our front-end weights are fixed, we can optionally reinforce orthogonality between the MVDR and LCMV branches offline, **provided we respect the target null constraint** $d_0^H w_{\rm LCMV}=0$ while $d_0^H w_{\rm MVDR}=1$.
 
 Naive Gram–Schmidt subtraction of $\mathbf{w}_{\text{MVDR}}$ from $\mathbf{w}_{\text{LCMV}}$ would leak target energy onto $\mathbf{d}_0$ and break the null. Instead, we first project $\mathbf{w}_{\text{MVDR}}$ into the orthogonal complement of $\mathbf{d}_0$:
 
