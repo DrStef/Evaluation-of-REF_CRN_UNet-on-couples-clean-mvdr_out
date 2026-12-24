@@ -75,16 +75,16 @@ Two sets of frequency-domain filters (257 bins, 0–8 kHz) are provided:
     <td align="center"><img src="/pictures/KemarVR_lcmv_orth_1000Hz_3D_mics1234.png" width="280" /></td>
   </tr>
   <tr>
-    <td align="center">1000 Hz</td>
-    <td align="center">1000 Hz</td>
+    <td align="center"><i><b>1000 Hz</b></i></td>
+    <td align="center"><i><b>1000 Hz</b></i></td>
   </tr>
   <tr>
     <td align="center"><img src="/pictures/KemarVR_mvdr4000Hz_3D_mics1234.png" width="280" /></td>
     <td align="center"><img src="/pictures/KemarVR_lcmv_orth_4000Hz_3D_mics1234.png" width="280" /></td>
   </tr>
   <tr>
-    <td align="center">4000 Hz</td>
-    <td align="center">4000 Hz</td>
+    <td align="center"><i><b>4000 Hz</b></i></td>
+    <td align="center"><i><b>4000 Hz</b></i></td>
   </tr>
   <tr>
     <td align="center"><small>MVDR beamformer steered toward the speech source at 1 m</small></td>
